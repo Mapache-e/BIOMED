@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+        {% block titulo %}BIOMED{% endblock %}
+    </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="{{ url_for('inicio') }}">BIOMED</a>
+        <nav>
+            {% if session.usuario %}<a href="{{ url_for('panel') }}">Panel</a>
+            <a href="{{ url_for('parametros') }}">Parámetros</a>
+            <a href="{{ url_for('historial') }}">Historial</a>
+            <a href="{{ url_for('reporte') }}">Reporte</a>
+            <a href="{{ url_for('logout') }}">Salir ({{ session.usuario }})</a>
+            {% else %}<a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('login') }}">Iniciar sesión</a>{% endif %}
+        </nav>
+    </header>
+    <main>{% with m = get_flashed_messages(with_categories=true) %}{% for c,t in m %}<div class="flash {{ c }}">{{ t }}
+        </div>{% endfor %}{% endwith %}
+        {% block contenido %}{% endblock %}</main>
+    <footer>BIOMED S.A.C. · Prototipo académico · Datos ficticios, sin validez clínica</footer>
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block contenido %}
+<h2>Bienvenida/o, {{ user.nombre }}</h2>
+<p>Rol: {{ user.rol }}</p>
+<div class="grid">
+    <div class="card">
+        <h3>Parámetros registrados</h3>
+        <div class="num">{{ cfg.parametros|length }}</div><a href="{{ url_for('parametros') }}">Gestionar →</a>
+    </div>
+    <div class="card">
+        <h3>Versión de configuración</h3>
+        <div class="num">{{ cfg.version }}</div>
+        <p>Módulo: {{ cfg.modulo }} · Entorno: {{ cfg.entorno }}</p>
+    </div>
+    <div class="card">
+        <h3>Cambios registrados</h3>
+        <div class="num">{{ n_hist }}</div><a href="{{ url_for('historial') }}">Ver historial →</a>
+    </div>
+</div>
+{% endblock %}

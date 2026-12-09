@@ -1,0 +1,30 @@
+[
+  {
+    "fecha": "09/12/2026 11:42:42",
+    "usuario": "marjoret",
+    "accion": "Edición de rango",
+    "codigo": "MOL-001",
+    "antes": {
+      "minimo": 0,
+      "maximo": 100,
+      "unidad": "índice"
+    },
+    "despues": {
+      "minimo": 10,
+      "maximo": 90,
+      "unidad": "índice"
+    }
+  },
+  {
+    "fecha": "09/12/2026 11:39:18",
+    "usuario": "marjoret",
+    "accion": "Creación",
+    "codigo": "MOL-002",
+    "antes": null,
+    "despues": {
+      "minimo": 5,
+      "maximo": 50,
+      "unidad": "índice"
+    }
+  }
+]

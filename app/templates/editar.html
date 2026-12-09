@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block contenido %}
+<div class="card">
+    <h3>Editar rango de referencia · {{ p.codigo }}</h3>
+    <p>{{ p.nombre }}</p>
+    <form method="post">
+        <div class="row">
+            <div><label>Mínimo</label><input name="minimo" value="{{ p.rango_referencia.minimo }}" required></div>
+            <div><label>Máximo</label><input name="maximo" value="{{ p.rango_referencia.maximo }}" required></div>
+            <div><label>Unidad</label><input name="unidad" value="{{ p.rango_referencia.unidad }}"></div>
+        </div><br>
+        <button class="btn">Guardar cambios</button> <a class="btn sec" href="{{ url_for('parametros') }}">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
