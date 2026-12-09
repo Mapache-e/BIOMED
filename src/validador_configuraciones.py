@@ -70,4 +70,4 @@ def validar_configuraciones(carpeta):
 if __name__ == "__main__":
     ruta_config = Path(__file__).resolve().parent.parent / "config"
     validar_configuraciones(ruta_config)
-    print("Configuraciones BIOMED validadas correctamente")
+    print("Configuraciones BIOMED validadas correctamente (JSON y XML)")
