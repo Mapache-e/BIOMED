@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block contenido %}
+<section class="hero">
+    <h1>BIOMED S.A.C.</h1>
+    <p>Gestión controlada de parámetros clínicos y plantillas de evaluación ocupacional, con control de versiones y
+        trazabilidad.</p>
+    <a class="btn" href="{{ url_for('login') }}">Iniciar sesión</a>
+</section>
+<div class="grid">
+    <div class="card">
+        <h3>Salud ocupacional</h3>
+        <p>Plantillas de evaluación de ingreso, periódicas y de retiro.</p>
+    </div>
+    <div class="card">
+        <h3>Laboratorio clínico</h3>
+        <p>Rangos de referencia versionados para diagnóstico molecular.</p>
+    </div>
+    <div class="card">
+        <h3>Trazabilidad</h3>
+        <p>Cada cambio queda registrado con fecha, responsable y valores anteriores.</p>
+    </div>
+</div>
+{% endblock %}

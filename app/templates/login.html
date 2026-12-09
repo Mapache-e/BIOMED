@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block titulo %}Login · BIOMED{% endblock %}{% block contenido %}
+<div class="card login">
+    <h3>Iniciar sesión</h3>
+    <form method="post"><label>Usuario</label><input name="usuario" autofocus required>
+        <label>Contraseña</label><input name="clave" type="password" required><br><br>
+        <button class="btn" style="width:100%">Ingresar</button>
+    </form>
+</div>
+{% endblock %}

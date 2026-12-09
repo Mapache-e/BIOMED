@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block contenido %}
+<h2>Parámetros clínicos <small>(simulados)</small></h2>
+<table>
+    <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Mínimo</th>
+        <th>Máximo</th>
+        <th>Unidad</th>
+        <th>Estado</th>
+        <th></th>
+    </tr>
+    {% for p in cfg.parametros %}<tr>
+        <td>{{ p.codigo }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.rango_referencia.minimo }}</td>
+        <td>{{ p.rango_referencia.maximo }}</td>
+        <td>{{ p.rango_referencia.unidad }}</td>
+        <td>{{ p.estado }}</td>
+        <td><a href="{{ url_for('editar', codigo=p.codigo) }}">Editar rango</a></td>
+    </tr>{% endfor %}
+</table>
+<div class="card" style="margin-top:22px">
+    <h3>Registrar nuevo parámetro</h3>
+    <form method="post">
+        <div class="row">
+            <div><label>Código</label><input name="codigo" placeholder="MOL-002" required></div>
+            <div><label>Nombre</label><input name="nombre" required></div>
+            <div><label>Mínimo</label><input name="minimo" required></div>
+            <div><label>Máximo</label><input name="maximo" required></div>
+        </div>
+        <label>Descripción</label><input name="descripcion"><label>Unidad</label><input name="unidad"
+            placeholder="índice"><br><br>
+        <button class="btn">Guardar parámetro</button>
+    </form>
+</div>
+{% endblock %}

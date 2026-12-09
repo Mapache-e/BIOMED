@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block contenido %}
+<h2>Historial de cambios de parámetros</h2>
+{% if historial %}<table>
+    <tr>
+        <th>Fecha</th>
+        <th>Usuario</th>
+        <th>Acción</th>
+        <th>Código</th>
+        <th>Antes</th>
+        <th>Después</th>
+    </tr>
+    {% for h in historial %}<tr>
+        <td>{{ h.fecha }}</td>
+        <td>{{ h.usuario }}</td>
+        <td>{{ h.accion }}</td>
+        <td>{{ h.codigo }}</td>
+        <td>{% if h.antes %}{{ h.antes.minimo }} – {{ h.antes.maximo }} {{ h.antes.unidad }}{% else %}—{% endif %}</td>
+        <td>{{ h.despues.minimo }} – {{ h.despues.maximo }} {{ h.despues.unidad }}</td>
+    </tr>{% endfor %}
+</table>
+{% else %}<div class="card">Aún no hay cambios registrados. Edita un rango en Parámetros.</div>{% endif %}
+{% endblock %}
