@@ -1,0 +1,64 @@
+
+name: CD - Despliegue Web BIOMED
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: biomed-despliegue
+  cancel-in-progress: false
+
+jobs:
+
+  validar-y-desplegar:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Obtener repositorio BIOMED
+        uses: actions/checkout@v6
+
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r app/requirements.txt
+
+      - name: Validar configuraciones BIOMED
+        run: |
+          python src/validador_configuraciones.py
+
+      - name: Ejecutar pruebas automatizadas
+        run: |
+          python -m unittest discover -s test -p "test_*.py" -v
+
+      - name: Verificar sintaxis del backend
+        run: |
+          python -m py_compile app/app.py
+
+      - name: Solicitar despliegue en Render
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "Falta configurar el secreto RENDER_DEPLOY_HOOK"
+            exit 1
+          fi
+
+          curl --fail --silent --show-error \
+            --request POST "$RENDER_DEPLOY_HOOK"
+
+      - name: Confirmar solicitud
+        run: |
+          echo "Solicitud de despliegue BIOMED enviada a Render."
